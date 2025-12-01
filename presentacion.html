@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi princesa hermosa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =======================================================
+           ESTILOS CSS GLOBALES Y ANIMACIONES MAGICAS
+           ======================================================= */
+        :root {
+            --primary-pink: #ff69b4; /* Rosa Caliente */
+            --secondary-red: #e91e63; /* Rojo Vibrante */
+            --gold-accent: #ffd700; /* Dorado */
+            --background-dark: #222;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: var(--background-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            color: #fff;
+            transition: background-color 1s ease;
+        }
+
+        /* --- 1. PORTADA: Fondo y Texto Animado --- */
+        .cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffe4e1, #ffb6c1, var(--primary-pink), var(--gold-accent));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            color: #fff;
+            text-align: center;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .cover h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 10px var(--gold-accent);
+            -webkit-font-smoothing: antialiased;
+            font-smoothing: antialiased;
+        }
+
+        .ishabella-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4em;
+            color: #fff;
+            text-shadow: 0 0 10px var(--primary-pink), 0 0 20px var(--primary-pink), 0 0 30px var(--primary-pink), 0 0 40px var(--gold-accent);
+            animation: disneyLogo 3s ease-out forwards;
+            opacity: 0;
+            transform: scale(0.5);
+            display: inline-block;
+            -webkit-font-smoothing: antialiased;
+            font-smoothing: antialiased;
+        }
+
+        .ishabella-name span {
+            opacity: 0;
+            animation: letterAppear 0.5s ease-out forwards;
+            display: inline-block;
+        }
+
+        .ishabella-name span:nth-child(1) { animation-delay: 0s; }
+        .ishabella-name span:nth-child(2) { animation-delay: 0.1s; }
+        .ishabella-name span:nth-child(3) { animation-delay: 0.2s; }
+        .ishabella-name span:nth-child(4) { animation-delay: 0.3s; }
+        .ishabella-name span:nth-child(5) { animation-delay: 0.4s; }
+        .ishabella-name span:nth-child(6) { animation-delay: 0.5s; }
+        .ishabella-name span:nth-child(7) { animation-delay: 0.6s; }
+        .ishabella-name span:nth-child(8) { animation-delay: 0.7s; }
+        .ishabella-name span:nth-child(9) { animation-delay: 0.8s; }
+
+        @keyframes letterAppear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes disneyLogo {
+            0% { opacity: 0; transform: scale(0.5) rotate(-10deg); text-shadow: 0 0 0px var(--primary-pink); }
+            50% { opacity: 0.5; transform: scale(1.2) rotate(0deg); text-shadow: 0 0 20px var(--primary-pink), 0 0 40px var(--primary-pink), 0 0 20px var(--gold-accent); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); text-shadow: 0 0 10px var(--primary-pink), 0 0 20px var(--primary-pink), 0 0 30px var(--primary-pink), 0 0 40px var(--gold-accent); }
+        }
+
+        .cover button {
+            padding: 15px 30px;
+            background-color: var(--secondary-red);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            margin-top: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .cover button:hover {
+            background-color: #c2185b;
+            transform: scale(1.05);
+        }
+
+        /* --- 2. CONTENIDO PRINCIPAL: Fondo de Código y Carta --- */
+        .main-content {
+            display: none; 
+            min-height: 100vh;
+            width: 100%;
+            padding: 0;
+            margin: 0;
+            position: relative;
+        }
+
+        .main-content.show { display: flex; flex-direction: column; align-items: center; justify-content: space-around; }
+
+        /* Fondo de código */
+        .background-code {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            color: #0f0;
+            overflow: hidden;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .background-code pre { margin: 0; padding: 20px; height: 100%; overflow: hidden; }
+
+        .background-code .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.8), rgba(0,0,0,0.5), rgba(0,0,0,0.8));
+        }
+
+        /* Encabezado romántico (Dev Header Simulado) */
+        .romantic-header {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+        }
+        .romantic-header .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            color: #fff;
+            text-shadow: 0 0 5px var(--primary-pink);
+            margin: 0;
+        }
+
+
+        /* Contenedor de la carta */
+        .card-container {
+            width: 90%;
+            max-width: 400px;
+            background-color: #f8f0e0; /* Tono crema claro */
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            text-align: center;
+            color: #333;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card p { margin-bottom: 15px; font-size: 1.1em; line-height: 1.6; }
+        .card p:first-child { font-family: 'Dancing Script', cursive; font-size: 1.6em; color: var(--secondary-red); }
+        .love-message { margin-top: 30px; font-style: italic; color: #666; }
+
+        /* Contador de tiempo */
+        .countdown {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--secondary-red);
+            background-color: #ffebee;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: inline-block;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .countdown .highlight {
+            color: var(--primary-pink);
+            font-size: 1.2em;
+        }
+        .reset-btn {
+            margin-top: 15px;
+            padding: 8px 15px;
+            background-color: #4a4a4a;
+            color: #ccc;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .reset-btn:hover { background-color: #666; }
+
+        /* --- 3. ANIMACIONES DECORATIVAS (Tulipán y Flotantes) --- */
+
+        /* Flor de tulipán */
+        .tulip-flower {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            animation: bloom 3s ease-out forwards;
+        }
+
+        /* Tallo y Hojas */
+        .tulip-flower .stem { position: absolute; bottom: 0; left: 50%; width: 10px; height: 120px; background: #3cb371; transform: translateX(-50%); border-radius: 5px; }
+        .tulip-flower .leaf { position: absolute; bottom: 40px; left: 50%; width: 40px; height: 20px; background: #32cd32; border-radius: 50% 0 50% 0; transform-origin: left center; }
+        .tulip-flower .leaf:nth-child(2) { transform: translateX(-50%) rotate(-30deg); }
+        .tulip-flower .leaf:nth-child(3) { transform: translateX(-50%) rotate(30deg); bottom: 60px; }
+
+        /* Centro y Estambres */
+        .tulip-flower .center { position: absolute; bottom: 150px; left: 50%; width: 20px; height: 20px; background-color: var(--gold-accent); border-radius: 50%; transform: translateX(-50%); box-shadow: 0 0 8px rgba(255,215,0,0.8); z-index: 1; }
+        .tulip-flower .stamen { position: absolute; width: 5px; height: 5px; background-color: #ffa500; border-radius: 50%; bottom: 155px; left: 50%; transform-origin: center 20px; animation: pulseStamen 2s infinite alternate; z-index: 2; }
+        .tulip-flower .stamen:nth-child(5) { transform: translateX(-50%) rotate(0deg) translateY(-10px); animation-delay: 0s; }
+        .tulip-flower .stamen:nth-child(6) { transform: translateX(-50%) rotate(72deg) translateY(-10px); animation-delay: 0.2s; }
+        .tulip-flower .stamen:nth-child(7) { transform: translateX(-50%) rotate(144deg) translateY(-10px); animation-delay: 0.4s; }
+        .tulip-flower .stamen:nth-child(8) { transform: translateX(-50%) rotate(216deg) translateY(-10px); animation-delay: 0.6s; }
+        .tulip-flower .stamen:nth-child(9) { transform: translateX(-50%) rotate(288deg) translateY(-10px); animation-delay: 0.8s; }
+        
+        @keyframes pulseStamen { 0%, 100% { transform: scale(0.8) translateY(-10px); opacity: 0.7; } 50% { transform: scale(1.1) translateY(-12px); opacity: 1; } }
+
+        /* Pétalos (12 pétalos) */
+        .tulip-flower .petal {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            width: 50px;
+            height: 70px;
+            background: var(--primary-pink);
+            border-radius: 50% 20% 50% 20%;
+            transform-origin: bottom center;
+            animation: openPetal 3s ease-out forwards;
+        }
+
+        /* Ajuste de nth-child: 1 stem, 2 leaf, 1 center, 5 stamen = 9 elementos antes de los pétalos. */
+        /* Los pétalos comienzan en nth-child(10) */
+        .tulip-flower .petal:nth-child(10) { transform: translateX(-50%) rotate(0deg); }
+        .tulip-flower .petal:nth-child(11) { transform: translateX(-50%) rotate(30deg); }
+        .tulip-flower .petal:nth-child(12) { transform: translateX(-50%) rotate(60deg); }
+        .tulip-flower .petal:nth-child(13) { transform: translateX(-50%) rotate(90deg); }
+        .tulip-flower .petal:nth-child(14) { transform: translateX(-50%) rotate(120deg); }
+        .tulip-flower .petal:nth-child(15) { transform: translateX(-50%) rotate(150deg); }
+        .tulip-flower .petal:nth-child(16) { transform: translateX(-50%) rotate(180deg); }
+        .tulip-flower .petal:nth-child(17) { transform: translateX(-50%) rotate(210deg); }
+        .tulip-flower .petal:nth-child(18) { transform: translateX(-50%) rotate(240deg); }
+        .tulip-flower .petal:nth-child(19) { transform: translateX(-50%) rotate(270deg); }
+        .tulip-flower .petal:nth-child(20) { transform: translateX(-50%) rotate(300deg); }
+        .tulip-flower .petal:nth-child(21) { transform: translateX(-50%) rotate(330deg); }
+
+        @keyframes bloom { 0% { transform: scale(0); opacity: 0; } 50% { transform: scale(1.1); opacity: 0.7; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes openPetal { 0% { transform: translateX(-50%) scale(0) rotate(0deg); opacity: 0; } 100% { transform: translateX(-50%) scale(1) rotate(0deg); opacity: 1; } }
+
+        /* Estrellas de fondo */
+        .stars-background { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
+        .star { position: absolute; background-color: #fff; border-radius: 50%; animation: twinkle 5s infinite ease-in-out alternate; opacity: 0; box-shadow: 0 0 5px #fff, 0 0 10px var(--primary-pink); }
+        @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.5); } 50% { opacity: 1; transform: scale(1); } }
+
+        /* Rastro mágico del cursor */
+        #cursor-trail { position: fixed; pointer-events: none; z-index: 9999; top: 0; left: 0; }
+        .trail-element {
+            position: absolute;
+            width: 15px; height: 15px;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,105,180,0.6) 50%, transparent 100%);
+            border-radius: 50%;
+            animation: fadeOutTrail 1s forwards;
+            opacity: 0;
+            transform: scale(0);
+        }
+        @keyframes fadeOutTrail { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0); } }
+
+        /* Corazones y flores flotantes */
+        .floating-hearts, .floating-flowers { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .floating-heart {
+            position: absolute;
+            width: 20px; height: 20px;
+            background-color: var(--secondary-red);
+            transform: rotate(-45deg);
+            animation: floatUp 15s linear infinite;
+        }
+        .floating-heart::before, .floating-heart::after {
+            content: ''; position: absolute; width: 20px; height: 20px; background-color: var(--secondary-red); border-radius: 50%;
+        }
+        .floating-heart::before { top: -10px; left: 0; }
+        .floating-heart::after { left: 10px; top: 0; }
+        
+        .flower {
+            position: absolute;
+            width: 15px; height: 15px;
+            background-color: var(--flower-color, #ffb3ba);
+            border-radius: 50%;
+            box-shadow: 0 0 5px var(--flower-color, #ffb3ba);
+            animation: floatUp 12s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Chispas de la portada */
+        .sparkle {
+            position: absolute;
+            width: 10px; height: 10px;
+            background: radial-gradient(circle, #fff 0%, var(--primary-pink) 50%, transparent 100%);
+            border-radius: 50%;
+            animation: sparkle 2s infinite ease-in-out;
+            pointer-events: none;
+        }
+        @keyframes sparkle { 0%, 100% { opacity: 0; transform: scale(0); } 50% { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+    
+    <div class="cover" id="cover">
+        <h1>Para</h1>
+        <div class="ishabella-name" id="ishabella-name">
+            <span>I</span><span>S</span><span>H</span><span>A</span><span>N</span><span>E</span><span>L</span><span>L</span><span>A</span>
+        </div>
+        <button id="advance-btn">Avanzar</button>
+    </div>
+
+    <div class="main-content" id="main-content">
+        <div class="background-code">
+            <pre><code>
+                (params, cb) => {
+                    if (params && params.id) {
+                        const object = new Object(params.id);
+                        // ... some more code
+                    }
+                }
+                // ...
+                Html().find(Css).Js();
+                // ...
+                Love_You {
+                    margin: 0;
+                    padding: 0;
+                    background: #F5E8DC;
+                    font-size: 20px;
+                    font-family: 'Love';
+                    color: #5C4033;
+                    overflow: auto;
+                }
+            </code></pre>
+            <div class="overlay"></div>
+        </div>
+
+        <header class="romantic-header">
+            <h1 class="title">Mi Amor Eterno</h1>
+        </header>
+
+        <div class="card-container">
+            <div class="card">
+                <p>Para el amor de mi vida:</p>
+                <p>Si pudiera elegir un lugar seguro, sería a tu lado.</p>
+                
+                <div class="tulip-flower">
+                    <div class="stem"></div>
+                    <div class="leaf"></div> <div class="leaf"></div> <div class="center"></div> <div class="stamen"></div> <div class="stamen"></div> <div class="stamen"></div> <div class="stamen"></div> <div class="stamen"></div> <div class="petal"></div> <div class="petal"></div> <div class="petal"></div> <div class="petal"></div> <div class="petal"></div> <div class="petal"></div> <div class="petal"></div> <div class="petal"></div> <div class="petal"></div> <div class="petal"></div> <div class="petal"></div> <div class="petal"></div> </div>
+
+                <p class="love-message">Mi amor por ti comenzó hace...</p>
+                <div id="countdown" class="countdown"></div>
+                <button id="reset-btn" class="reset-btn">Reiniciar Contador</button>
+            </div>
+        </div>
+
+        <div class="floating-hearts"></div>
+        <div class="floating-flowers"></div>
+    </div>
+    
+    <div id="cursor-trail"></div>
+
+    <div class="stars-background"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cover = document.getElementById('cover');
+            const mainContent = document.getElementById('main-content');
+            const advanceBtn = document.getElementById('advance-btn');
+            const ishabellaName = document.getElementById('ishabella-name');
+            const countdownElement = document.getElementById('countdown');
+            const resetBtn = document.getElementById('reset-btn');
+
+            // --- Lógica de la Portada y Chispas ---
+            function createSparkle() {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                const rect = ishabellaName.getBoundingClientRect();
+                // Generar chispa alrededor del nombre
+                sparkle.style.left = `${rect.left + Math.random() * rect.width}px`;
+                sparkle.style.top = `${rect.top + Math.random() * rect.height}px`;
+                cover.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 2000);
+            }
+
+            // Crear chispas durante la animación del nombre
+            setTimeout(() => {
+                const sparkleInterval = setInterval(createSparkle, 200);
+                setTimeout(() => clearInterval(sparkleInterval), 3000); // Detener después de 3s
+            }, 500);
+
+            advanceBtn.addEventListener('click', () => {
+                cover.style.opacity = '0';
+                setTimeout(() => {
+                    cover.style.display = 'none';
+                    mainContent.classList.add('show');
+                }, 500); // Pequeño retraso para el desvanecimiento
+            });
+
+           // --- Contador de Tiempo ---
+            // ********************************************************
+            // ** FECHA EXACTA DE INICIO DE AMOR **
+            // ********************************************************
+            
+            // Define la fecha y hora exacta: 1 de noviembre de 2025, 09:00:00
+            const startDate = new Date('2025-11-01T09:00:00'); 
+            
+            function updateCountdown() {
+                const currentNow = new Date();
+                const diff = currentNow - startDate; // Diferencia en milisegundos
+                
+                if (diff < 0) {
+                    countdownElement.innerHTML = `¡El amor aún no ha comenzado! Espera al 1 de Noviembre.`;
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                countdownElement.innerHTML = `
+                    <span class="highlight">${days}</span> días, <span class="highlight">${hours}</span> horas, <span class="highlight">${minutes}</span> minutos y <span class="highlight">${seconds}</span> segundos de amor puro.
+                `;
+            }
+
+            setInterval(updateCountdown, 1000);
+            updateCountdown(); 
+            // ... (el resto del script continúa) ...
+
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+
+            resetBtn.addEventListener('click', () => {
+                alert('¡Contador reiniciado! Pero nuestro amor es eterno 😉');
+                location.reload(); // Solo para mostrar el efecto de reinicio, recarga la página
+            });
+
+
+            // --- Decoraciones Flotantes y Rastro del Cursor ---
+            const floatingHearts = document.querySelector('.floating-hearts');
+            const floatingFlowers = document.querySelector('.floating-flowers');
+            const flowerColors = ['#ffb3ba', '#ffdfba', '#ffc0cb', '#ffe4e1', '#ffb6c1']; // Pasteles románticos
+
+            function createFloatingHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.style.left = `${Math.random() * 100}vw`;
+                heart.style.animationDelay = `${Math.random() * 10}s`;
+                heart.style.animationDuration = `${10 + Math.random() * 10}s`;
+                floatingHearts.appendChild(heart);
+                setTimeout(() => heart.remove(), 20000);
+            }
+
+            function createFlower() {
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+                const randomColor = flowerColors[Math.floor(Math.random() * flowerColors.length)];
+                flower.style.setProperty('--flower-color', randomColor);
+                flower.style.left = `${Math.random() * 100}vw`;
+                flower.style.animationDelay = `${Math.random() * 5}s`;
+                flower.style.animationDuration = `${8 + Math.random() * 5}s`;
+                floatingFlowers.appendChild(flower);
+                setTimeout(() => flower.remove(), 15000);
+            }
+
+            setInterval(createFloatingHeart, 2000);
+            setInterval(createFlower, 1500);
+
+            // Generar estrellas en el fondo
+            const starsBackground = document.querySelector('.stars-background');
+            function createStar() {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.width = `${Math.random() * 4 + 2}px`;
+                star.style.height = star.style.width;
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                starsBackground.appendChild(star);
+                setTimeout(() => star.remove(), 10000);
+            }
+            for (let i = 0; i < 50; i++) { createStar(); }
+            setInterval(createStar, 1000);
+
+            // Rastro mágico del cursor
+            const cursorTrailContainer = document.getElementById('cursor-trail');
+            document.addEventListener('mousemove', (e) => {
+                const trailElement = document.createElement('div');
+                trailElement.classList.add('trail-element');
+                trailElement.style.left = `${e.clientX - 7.5}px`;
+                trailElement.style.top = `${e.clientY - 7.5}px`;
+                cursorTrailContainer.appendChild(trailElement);
+                setTimeout(() => { trailElement.remove(); }, 1000);
+            });
+            
+            // Efecto de hover de aceleración
+            const card = document.querySelector('.card-container');
+            card.addEventListener('mouseenter', () => {
+                document.querySelectorAll('.floating-heart, .flower').forEach(el => {
+                    const currentDuration = parseFloat(el.style.animationDuration);
+                    el.style.animationDuration = `${currentDuration * 0.5}s`;
+                });
+            });
+            card.addEventListener('mouseleave', () => {
+                document.querySelectorAll('.floating-heart, .flower').forEach(el => {
+                    const currentDuration = parseFloat(el.style.animationDuration);
+                    el.style.animationDuration = `${currentDuration * 2}s`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
